@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Knowledge Representation — AI Course</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- SLIDE COUNTER -->
+<div class="slide-counter"><span id="currentSlide">1</span> / <span id="totalSlides">10</span></div>
+
+<!-- NAV ARROWS -->
+<button class="nav-btn prev" id="prevBtn" onclick="changeSlide(-1)">&#8592;</button>
+<button class="nav-btn next" id="nextBtn" onclick="changeSlide(1)">&#8594;</button>
+
+<!-- KEYBOARD HINT -->
+<div class="key-hint">← → Arrow keys to navigate</div>
+
+<!-- ===== SLIDE 1: TITLE ===== -->
+<section class="slide active" id="slide-1">
+  <div class="slide-bg bg-dark"></div>
+  <div class="grid-overlay"></div>
+  <div class="title-content">
+    <div class="tag-pill">AI Course Presentation · 2026</div>
+    <h1 class="title-main">Knowledge<br/><span class="accent">Representation</span></h1>
+    <p class="title-sub">Using Rules &amp; Semantic Networks</p>
+    <div class="title-divider"></div>
+    <div class="topic-chips">
+      <span class="chip">🧠 Production Rules</span>
+      <span class="chip">🔗 Semantic Nets</span>
+      <span class="chip">⚙️ Inference Engines</span>
+    </div>
+  </div>
+  <div class="brain-visual">
+    <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="130" cy="130" r="110" fill="rgba(99,102,241,0.12)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/>
+      <circle cx="130" cy="130" r="75" fill="rgba(99,102,241,0.08)" stroke="rgba(99,102,241,0.2)" stroke-width="1"/>
+      <!-- nodes -->
+      <circle cx="130" cy="55" r="10" fill="#6366f1"/>
+      <circle cx="195" cy="95" r="8" fill="#8b5cf6"/>
+      <circle cx="195" cy="165" r="8" fill="#8b5cf6"/>
+      <circle cx="130" cy="205" r="10" fill="#6366f1"/>
+      <circle cx="65" cy="165" r="8" fill="#8b5cf6"/>
+      <circle cx="65" cy="95" r="8" fill="#8b5cf6"/>
+      <circle cx="130" cy="130" r="14" fill="#a5b4fc"/>
+      <!-- edges -->
+      <line x1="130" y1="55" x2="130" y2="116" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="195" y1="95" x2="144" y2="124" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="195" y1="165" x2="144" y2="136" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="130" y1="205" x2="130" y2="144" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="65" y1="165" x2="116" y2="136" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <line x1="65" y1="95" x2="116" y2="124" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="130" y="134" text-anchor="middle" fill="white" font-size="11" font-family="Inter" font-weight="700">KR</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== SLIDE 2: CONTENTS ===== -->
+<section class="slide" id="slide-2">
+  <div class="slide-bg bg-light"></div>
+  <div class="slide-inner">
+    <div class="section-label">Contents</div>
+    <h2 class="slide-title">What We'll Cover</h2>
+    <p class="slide-desc">A structured walkthrough of Knowledge Representation in AI</p>
+    <div class="agenda-grid">
+      <div class="agenda-item"><span class="agenda-num">01</span><span>Introduction to KR</span></div>
+      <div class="agenda-item"><span class="agenda-num">02</span><span>Why KR Matters</span></div>
+      <div class="agenda-item"><span class="agenda-num">03</span><span>Production Rules</span></div>
+      <div class="agenda-item"><span class="agenda-num">04</span><span>Rule-Based Systems</span></div>
+      <div class="agenda-item"><span class="agenda-num">05</span><span>Semantic Networks</span></div>
+      <div class="agenda-item"><span class="agenda-num">06</span><span>Types of Semantic Nets</span></div>
+      <div class="agenda-item"><span class="agenda-num">07</span><span>Rules vs. Nets</span></div>
+      <div class="agenda-item"><span class="agenda-num">08</span><span>Applications</span></div>
+      <div class="agenda-item"><span class="agenda-num">09</span><span>Summary &amp; Conclusion</span></div>
+    </div>
+    <div class="focus-row">
+      <div class="focus-card purple">
+        <div class="focus-icon">📋</div>
+        <strong>Focus 1</strong>
+        <p>Production Rules — IF-THEN logic for procedural knowledge</p>
+      </div>
+      <div class="focus-card indigo">
+        <div class="focus-icon">🔗</div>
+        <strong>Focus 2</strong>
+        <p>Semantic Networks — Graph-based concept relationships</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 3: INTRO ===== -->
+<section class="slide" id="slide-3">
+  <div class="slide-bg bg-light"></div>
+  <div class="slide-inner two-col">
+    <div class="col-left">
+      <div class="section-label">01 · Introduction</div>
+      <h2 class="slide-title">What is Knowledge Representation?</h2>
+      <p class="slide-desc">KR is the method by which AI programs store knowledge about the world so it can be used to solve complex tasks.</p>
+      <div class="info-cards">
+        <div class="info-card">
+          <span class="info-icon">🧠</span>
+          <div><strong>Definition</strong><p>Study of how AI agents can represent and use knowledge to act intelligently.</p></div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">⚙️</span>
+          <div><strong>Purpose</strong><p>Enables machines to reason, infer new facts, and make decisions from stored knowledge.</p></div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">🗂️</span>
+          <div><strong>Components</strong><p>Facts, rules, relationships, constraints, heuristics, and procedures.</p></div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">🔗</span>
+          <div><strong>Inference</strong><p>Supports forward/backward chaining to derive conclusions.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-right center-content">
+      <div class="kr-diagram">
+        <div class="kr-center">KR</div>
+        <div class="kr-node kr-n1">Facts</div>
+        <div class="kr-node kr-n2">Rules</div>
+        <div class="kr-node kr-n3">Inference</div>
+        <div class="kr-node kr-n4">Relations</div>
+        <svg class="kr-lines" viewBox="0 0 280 280">
+          <line x1="140" y1="140" x2="140" y2="30" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="140" y1="140" x2="250" y2="140" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="140" y1="140" x2="140" y2="250" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="140" y1="140" x2="30" y2="140" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="5 4"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 4: WHY KR ===== -->
+<section class="slide" id="slide-4">
+  <div class="slide-bg bg-light"></div>
+  <div class="slide-inner">
+    <div class="section-label">02 · Fundamentals</div>
+    <h2 class="slide-title">Why Knowledge Representation Matters</h2>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num">4</div><div class="stat-label">Main Types of KR</div><div class="stat-sub">Logical, Rules, Frames, Nets</div></div>
+      <div class="stat-box"><div class="stat-num">∞</div><div class="stat-label">Facts Representable</div><div class="stat-sub">Scalable knowledge bases</div></div>
+      <div class="stat-box"><div class="stat-num">2</div><div class="stat-label">Core Reasoning Modes</div><div class="stat-sub">Forward &amp; Backward Chaining</div></div>
+    </div>
+    <div class="reason-grid">
+      <div class="reason-card">
+        <div class="reason-icon">🔍</div>
+        <strong>Reasoning &amp; Inference</strong>
+        <p>Agents derive new knowledge from existing facts without explicit programming for every case.</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">♻️</div>
+        <strong>Reusability</strong>
+        <p>Encoded knowledge can be reused across different problems and domains without reprogramming.</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">🌫️</div>
+        <strong>Handles Uncertainty</strong>
+        <p>Formalisms represent incomplete or uncertain knowledge using probability or fuzzy logic.</p>
+      </div>
+      <div class="reason-card">
+        <div class="reason-icon">💬</div>
+        <strong>Human-AI Communication</strong>
+        <p>Facilitates natural, human-like explanations of AI decisions and conclusions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 5: PRODUCTION RULES ===== -->
+<section class="slide" id="slide-5">
+  <div class="slide-bg bg-dark"></div>
+  <div class="grid-overlay"></div>
+  <div class="slide-inner">
+    <div class="section-label light">03 · Production Rules</div>
+    <h2 class="slide-title light">Rule-Based Knowledge Representation</h2>
+    <div class="rule-showcase">
+      <div class="rule-syntax-box">
+        <div class="syntax-label">Rule Syntax</div>
+        <code class="rule-code">IF &lt;condition&gt; THEN &lt;action&gt;</code>
+        <div class="syntax-note">Multiple conditions joined with AND / OR</div>
+      </div>
+      <div class="rule-example-box">
+        <div class="syntax-label">Example Rule</div>
+        <div class="rule-lines">
+          <div class="rule-line"><span class="kw">IF</span> temperature &gt; 38°C</div>
+          <div class="rule-line indent"><span class="kw">AND</span> symptoms = fever</div>
+          <div class="rule-line"><span class="kw">THEN</span> diagnosis = flu</div>
+          <div class="rule-line indent"><span class="kw">AND</span> prescribe = antiviral</div>
+        </div>
+      </div>
+    </div>
+    <div class="rule-parts">
+      <div class="rule-part ant">
+        <strong>Antecedent (IF)</strong>
+        <p>The condition part that must be TRUE. Can combine multiple sub-conditions using AND/OR.</p>
+      </div>
+      <div class="rule-arrow">→</div>
+      <div class="rule-part con">
+        <strong>Consequent (THEN)</strong>
+        <p>The action or conclusion drawn when all antecedent conditions are satisfied.</p>
+      </div>
+      <div class="rule-arrow">📦</div>
+      <div class="rule-part base">
+        <strong>Rule Base</strong>
+        <p>A collection of rules stored in memory. The inference engine selects applicable rules.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 6: RULE-BASED SYSTEMS ===== -->
+<section class="slide" id="slide-6">
+  <div class="slide-bg bg-light"></div>
+  <div class="slide-inner">
+    <div class="section-label">04 · Rule-Based Systems</div>
+    <h2 class="slide-title">Expert Systems &amp; Inference Engines</h2>
+    <div class="engine-flow">
+      <div class="engine-box kb"><div class="engine-icon">📚</div><strong>Knowledge Base</strong><span>(Rules + Facts)</span></div>
+      <div class="engine-arrow">→</div>
+      <div class="engine-box ie highlight"><div class="engine-icon">⚙️</div><strong>Inference Engine</strong><span>(Reasoning)</span></div>
+      <div class="engine-arrow">→</div>
+      <div class="engine-box wm"><div class="engine-icon">💾</div><strong>Working Memory</strong><span>(Current Facts)</span></div>
+    </div>
+    <div class="chaining-compare">
+      <div class="chain-card forward">
+        <div class="chain-label">→ Forward Chaining</div>
+        <div class="chain-badge">Data-driven</div>
+        <ul>
+          <li>Starts with known facts</li>
+          <li>Applies rules until goal reached</li>
+          <li>Used in: planning, monitoring</li>
+        </ul>
+        <div class="chain-example">Facts → Rules → Conclusion</div>
+      </div>
+      <div class="chain-vs">VS</div>
+      <div class="chain-card backward">
+        <div class="chain-label">← Backward Chaining</div>
+        <div class="chain-badge goal">Goal-driven</div>
+        <ul>
+          <li>Starts with goal hypothesis</li>
+          <li>Works backwards to find supporting facts</li>
+          <li>Used in: diagnosis, theorem proving</li>
+        </ul>
+        <div class="chain-example">Goal ← Rules ← Facts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 7: SEMANTIC NETWORKS ===== -->
+<section class="slide" id="slide-7">
+  <div class="slide-bg bg-dark"></div>
+  <div class="grid-overlay"></div>
+  <div class="slide-inner two-col">
+    <div class="col-left">
+      <div class="section-label light">05 · Semantic Networks</div>
+      <h2 class="slide-title light">Graph-Based Knowledge Representation</h2>
+      <p class="slide-desc light">A Semantic Network is a directed graph where nodes represent concepts/entities and edges represent relationships between them.</p>
+      <div class="sem-features">
+        <div class="sem-feat"><span class="dot purple"></span>Nodes = Concepts / Entities</div>
+        <div class="sem-feat"><span class="dot indigo"></span>Edges = Relationships</div>
+        <div class="sem-feat"><span class="dot blue"></span>Supports Inheritance via IS-A</div>
+        <div class="sem-feat"><span class="dot violet"></span>Enables Graph Traversal Reasoning</div>
+      </div>
+    </div>
+    <div class="col-right center-content">
+      <div class="sem-net-svg">
+        <svg viewBox="0 0 320 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- root -->
+          <rect x="110" y="10" width="100" height="36" rx="18" fill="#6366f1"/>
+          <text x="160" y="33" text-anchor="middle" fill="white" font-size="13" font-family="Inter" font-weight="600">Animal</text>
+          <!-- level 2 -->
+          <rect x="30" y="100" width="100" height="36" rx="18" fill="#8b5cf6"/>
+          <text x="80" y="123" text-anchor="middle" fill="white" font-size="13" font-family="Inter" font-weight="600">Mammal</text>
+          <rect x="190" y="100" width="100" height="36" rx="18" fill="#8b5cf6"/>
+          <text x="240" y="123" text-anchor="middle" fill="white" font-size="13" font-family="Inter" font-weight="600">Bird</text>
+          <!-- level 3 -->
+          <rect x="0" y="200" width="80" height="34" rx="17" fill="#a78bfa"/>
+          <text x="40" y="221" text-anchor="middle" fill="white" font-size="11" font-family="Inter" font-weight="600">Dog</text>
+          <rect x="90" y="200" width="80" height="34" rx="17" fill="#a78bfa"/>
+          <text x="130" y="221" text-anchor="middle" fill="white" font-size="11" font-family="Inter" font-weight="600">Cat</text>
+          <rect x="180" y="200" width="80" height="34" rx="17" fill="#a78bfa"/>
+          <text x="220" y="221" text-anchor="middle" fill="white" font-size="11" font-family="Inter" font-weight="600">Eagle</text>
+          <rect x="270" y="200" width="80" height="34" rx="17" fill="#a78bfa"/>
+          <text x="310" y="221" text-anchor="middle" fill="white" font-size="11" font-family="Inter" font-weight="600">Penguin</text>
+          <!-- arrows L1 to L2 -->
+          <line x1="130" y1="46" x2="90" y2="100" stroke="#c4b5fd" stroke-width="1.8" marker-end="url(#arr)"/>
+          <line x1="190" y1="46" x2="230" y2="100" stroke="#c4b5fd" stroke-width="1.8" marker-end="url(#arr)"/>
+          <!-- arrows L2 to L3 -->
+          <line x1="60" y1="136" x2="35" y2="200" stroke="#c4b5fd" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="90" y1="136" x2="125" y2="200" stroke="#c4b5fd" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="220" y1="136" x2="215" y2="200" stroke="#c4b5fd" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="260" y1="136" x2="300" y2="200" stroke="#c4b5fd" stroke-width="1.5" marker-end="url(#arr)"/>
+          <!-- labels -->
+          <text x="97" y="78" fill="#c4b5fd" font-size="10" font-family="Inter">is-a</text>
+          <text x="195" y="78" fill="#c4b5fd" font-size="10" font-family="Inter">is-a</text>
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#c4b5fd"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 8: TYPES OF NETS ===== -->
+<section class="slide" id="slide-8">
+  <div class="slide-bg bg-light"></div>
+  <div class="slide-inner">
+    <div class="section-label">06 · Types of Semantic Nets</div>
+    <h2 class="slide-title">Varieties of Semantic Network Representations</h2>
+    <div class="nets-grid">
+      <div class="net-card"><div class="net-num">01</div><div class="net-tag isa">IS-A / AKO</div><strong>Definitional Networks</strong><p>Encode subtype relationships. Support inheritance. E.g., 'Dog is-a Mammal, Mammal is-a Animal.'</p></div>
+      <div class="net-card"><div class="net-num">02</div><div class="net-tag assert">Asserts Facts</div><strong>Assertional Networks</strong><p>Assert specific facts about individuals. E.g., 'Fido has-owner John, Fido is-a Dog.'</p></div>
+      <div class="net-card"><div class="net-num">03</div><div class="net-tag impl">Implies → Infers</div><strong>Implicational Networks</strong><p>Encode if-then rules as graph patterns for conditional reasoning.</p></div>
+      <div class="net-card"><div class="net-num">04</div><div class="net-tag exec">Trigger Actions</div><strong>Executable Networks</strong><p>Nodes represent executable procedures; edges represent control flow.</p></div>
+      <div class="net-card"><div class="net-num">05</div><div class="net-tag learn">Bayesian / Causal</div><strong>Learning Networks</strong><p>Bayesian belief networks encode probabilistic relationships between events.</p></div>
+      <div class="net-card"><div class="net-num">06</div><div class="net-tag hybrid">Multiple Types</div><strong>Hybrid Networks</strong><p>Combine multiple types above for richer knowledge representation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 9: COMPARISON ===== -->
+<section class="slide" id="slide-9">
+  <div class="slide-bg bg-light"></div>
+  <div class="slide-inner">
+    <div class="section-label">07 · Comparison</div>
+    <h2 class="slide-title">Production Rules vs. Semantic Networks</h2>
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Aspect</th>
+            <th class="col-rules">📋 Production Rules</th>
+            <th class="col-nets">🔗 Semantic Networks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Structure</td><td>IF-THEN logical statements</td><td>Nodes + directed edges (graph)</td></tr>
+          <tr><td>Readability</td><td>Easier for domain experts to write</td><td>More intuitive visual representation</td></tr>
+          <tr><td>Reasoning</td><td>Forward/backward chaining</td><td>Inheritance, ISA traversal</td></tr>
+          <tr><td>Scalability</td><td>May conflict with large rule sets</td><td>Scales well for hierarchies</td></tr>
+          <tr><td>Use Case</td><td>Expert systems, diagnosis</td><td>NLP, ontologies, knowledge graphs</td></tr>
+          <tr><td>Flexibility</td><td>High — any condition/action</td><td>Limited to defined relationship types</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-note">Both approaches complement each other and are often used together in hybrid AI systems.</div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 10: APPLICATIONS & CONCLUSION ===== -->
+<section class="slide" id="slide-10">
+  <div class="slide-bg bg-dark"></div>
+  <div class="grid-overlay"></div>
+  <div class="slide-inner">
+    <div class="section-label light">08–09 · Applications &amp; Conclusion</div>
+    <h2 class="slide-title light">Real-World Applications &amp; Key Takeaways</h2>
+    <div class="apps-grid">
+      <div class="app-card"><div class="app-icon">🏥</div><strong>Healthcare</strong><p>Medical diagnosis systems (MYCIN, CaDet)</p></div>
+      <div class="app-card"><div class="app-icon">🤖</div><strong>Robotics</strong><p>Knowledge graphs for robot planning &amp; navigation</p></div>
+      <div class="app-card"><div class="app-icon">🔍</div><strong>Search Engines</strong><p>Google Knowledge Graph — semantic entity relationships</p></div>
+      <div class="app-card"><div class="app-icon">💬</div><strong>NLP &amp; Chatbots</strong><p>WordNet — semantic network for natural language</p></div>
+      <div class="app-card"><div class="app-icon">⚖️</div><strong>Legal AI</strong><p>Rule-based systems for law &amp; compliance checking</p></div>
+      <div class="app-card"><div class="app-icon">📚</div><strong>Education</strong><p>Intelligent tutoring systems using KR for reasoning</p></div>
+    </div>
+    <div class="takeaways">
+      <div class="takeaway-title">Key Takeaways</div>
+      <div class="takeaway-pills">
+        <span class="t-pill">KR is foundational to all AI reasoning systems</span>
+        <span class="t-pill">Rules excel at procedural, expert-driven knowledge</span>
+        <span class="t-pill">Semantic nets excel at structural, relational knowledge</span>
+      </div>
+    </div>
+    <div class="thank-you">Thank You — Knowledge Representation Using Rules &amp; Semantic Nets</div>
+  </div>
+</section>
+
+<!-- DOT NAVIGATION -->
+<div class="dot-nav" id="dotNav"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
